@@ -1,5 +1,45 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
-}
+﻿@using Landing.Models
+@model List<Position>
+<div>
+    <a asp-controller="Position" asp-action="Create">Create Position</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">DeleteStatus</th>
+                <th scope="col">Action</th>
+                
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (Position position in Model)
+            {
+                <tr>
+                    <th scope="row">@position.Id</th>
+                    <td>@position.IsDeleted</td>
+                </tr>
+               
+               
+                <td>
+                    <a class="btn btn warning" asp-controller="Position" asp-action=" Update" asp-route-id="position.Id">Update</a>
+                </td>
+                @if (position.IsDeleted)
+                {
+                    <form asp-controller="Position" asp-action=" Restore" asp-route-id="position.Id">
+                        <button type="submit" class="btn btn-success">Restore</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-controller="Position" asp-action="Delete" asp-route-id="position.Id">
+                        <button type="submit" class="btn btn-success">Delete</button>
+                    </form>
+                }
+            }
+
+         
+        </tbody>
+    </table>
+</div>
+

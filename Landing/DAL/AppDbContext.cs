@@ -7,7 +7,7 @@ namespace Landing.DAL
     public class AppDbContext:IdentityDbContext<AppUser>
     {   
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
-        DbSet<Employee> Employees {  get; set; }
-        DbSet<Position> Positions { get; set; }
+         public DbSet<Employee> Employees { get; set; }
+       public  DbSet <Position> Positions { get; set;}
     }
 }
