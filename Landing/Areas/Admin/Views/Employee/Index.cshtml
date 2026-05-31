@@ -1,0 +1,51 @@
+﻿@using Landing.Models
+@model List<Employee>
+<div>
+    <a asp-controller="Employee" asp-action="Create">Create Employee</a>
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Name</th>
+                <th scope="col">Surname</th>
+                <th scope="col">Description</th>
+                <th scope="col">Position</th>
+                <th scope="col">DeleteStatus</th>
+                <th scope="col">Action</th>
+                <th scope="col">Image</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach(Employee employee in Model)
+            {
+                <tr>
+                    <th scope="row">@employee.Id</th>
+                    <td>@employee.Surname</td>
+                    <td>@employee.Description</td>
+                    <td>@employee.Position.Name</td>
+                </tr>
+                <td>
+                    <img width="80px" height="80" src="~/uploads/employee/@employee.ImageUrl"/>
+                </td>
+                <td>@employee.IsDeleted</td>
+                <td>
+                    <a class="btn btn warning" asp-controller="Employee" asp-action=" Update" asp-route-id="employee.Id">Update</a>
+                </td>
+                @if (employee.IsDeleted)
+                {
+                    <form asp-controller="Employee" asp-action=" Restore" asp-route-id="employee.Id">
+                        <button type="submit" class="btn btn-success">Restore</button>
+                    </form>
+                }
+                else
+                {
+                    <form asp-controller="Employee" asp-action="Delete" asp-route-id="employee.Id">
+                        <button type="submit" class="btn btn-success">Delete</button>
+                    </form>
+                }
+            }
+         
+
+        </tbody>
+    </table>
+</div>
